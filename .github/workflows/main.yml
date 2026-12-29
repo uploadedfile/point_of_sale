@@ -1,0 +1,152 @@
+name: "Build"
+
+on:
+  # pull_request:
+  #   branches:
+  #     - main      
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:  
+  build:      
+    name: Build & Release 
+    runs-on: ubuntu-latest 
+
+    steps:
+        #1 Checkout Repository
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Fetch all tags
+        run: git fetch --tags
+
+      - name: Increment app build number
+        id: bump_version
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          original_version=$(grep '^version: ' pubspec.yaml | cut -d ' ' -f 2 | tr -d '\r')
+          version="$original_version"
+          previous_version=""
+          if [[ -n "$BEFORE_SHA" && ! "$BEFORE_SHA" =~ ^0+$ ]]; then
+            previous_version=$(git show "${BEFORE_SHA}:pubspec.yaml" | grep '^version: ' | cut -d ' ' -f 2 | tr -d '\r')
+          fi
+
+          version_was_changed=false
+          if [[ -n "$previous_version" && "$version" != "$previous_version" ]]; then
+            version_was_changed=true
+            echo "Version was manually changed from ${previous_version} to ${version}."
+          fi
+
+          if [[ "$version" =~ ^([0-9]+\.[0-9]+\.[0-9]+)\+([0-9]+)$ ]]; then
+            version_name="${BASH_REMATCH[1]}"
+            build_number="${BASH_REMATCH[2]}"
+          elif [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            version_name="$version"
+            build_number=0
+          else
+            echo "Unsupported pubspec version format: $version"
+            exit 1
+          fi
+
+          if [[ "$version_was_changed" != true ]]; then
+            build_number=$((build_number + 1))
+          fi
+
+          next_version="${version_name}+${build_number}"
+          while git show-ref --verify --quiet "refs/tags/v${next_version}"; do
+            echo "Release tag v${next_version} already exists; selecting the next build number."
+            build_number=$((build_number + 1))
+            next_version="${version_name}+${build_number}"
+          done
+
+          if [[ "$next_version" != "$original_version" ]]; then
+            sed -i "s/^version: .*/version: ${next_version}/" pubspec.yaml
+
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add pubspec.yaml
+            git commit -m "chore: bump app build version to ${next_version} [skip ci]"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+          echo "VERSION=${next_version}" >> "$GITHUB_ENV"
+
+      - name: Check release tag
+        run: |
+          if git show-ref --verify --quiet "refs/tags/v${VERSION}"; then
+            echo "Release tag v${VERSION} already exists."
+            echo "Change the version in pubspec.yaml before pushing to create a new release."
+            exit 1
+          fi
+
+        #2 Setup Java
+      - name: Set Up Java
+        uses: actions/setup-java@v5.0.0
+        with:
+          distribution: 'oracle'
+          java-version: '21'
+
+        #3 Setup Flutter
+      - name: Set Up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.8'
+          channel: 'stable'
+
+        #4 Install Dependencies
+      - name: Install Dependencies
+        run: flutter pub get
+
+        #5 Setup Keystore
+      - name: Decode Keystore
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > android/app/keystore.jks
+          
+      - name: Create key.properties
+        run: |
+          echo "storePassword=${{ secrets.KEYSTORE_PASSWORD }}" > android/key.properties
+          echo "keyPassword=${{ secrets.KEY_PASSWORD }}" >> android/key.properties
+          echo "keyAlias=${{ secrets.KEY_ALIAS }}" >> android/key.properties
+          echo "storeFile=keystore.jks" >> android/key.properties
+        
+       #6 Building APK
+      - name: Build APK
+        run: flutter build apk --release --no-pub
+      
+      - name: Build APK split per abi
+        run: flutter build apk --release --split-per-abi --no-pub
+
+        #7 Building App Bundle (aab)
+      - name: Build appBundle
+        run: flutter build appbundle --release --no-pub
+
+        #8 Build IPA ( IOS Build )
+      # - name: Build IPA
+      #   run: flutter build ipa --no-codesign
+
+      # - name: Compress Archives and IPAs
+      #   run: |
+      #     cd build
+      #     tar -czf ios_build.tar.gz ios
+      - name: Rename Artifacts
+        run: |
+          mv build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/pami-control-${{ env.VERSION }}.apk
+          mv build/app/outputs/bundle/release/app-release.aab build/app/outputs/bundle/release/pami-control-${{ env.VERSION }}.aab
+          mv build/app/outputs/flutter-apk/app-arm64-v8a-release.apk build/app/outputs/flutter-apk/pami-control-arm64-${{ env.VERSION }}.apk
+          mv build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk build/app/outputs/flutter-apk/pami-control-armeabi-${{ env.VERSION }}.apk
+          mv build/app/outputs/flutter-apk/app-x86_64-release.apk build/app/outputs/flutter-apk/pami-control-x86_64-${{ env.VERSION }}.apk
+      #9 Create Release
+      - name: Create Release
+        uses: ncipollo/release-action@v1
+        with:
+        #ios artifact build/ios_build.tar.gz
+          artifacts: "build/app/outputs/flutter-apk/pami-control-${{ env.VERSION }}.apk,build/app/outputs/flutter-apk/pami-control-arm64-${{ env.VERSION }}.apk,build/app/outputs/flutter-apk/pami-control-armeabi-${{ env.VERSION }}.apk,build/app/outputs/flutter-apk/pami-control-x86_64-${{ env.VERSION }}.apk,build/app/outputs/bundle/release/pami-control-${{ env.VERSION }}.aab"
+          tag: v${{ env.VERSION }}
+          token: ${{ secrets.GITHUB_TOKEN }}
