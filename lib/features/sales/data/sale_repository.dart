@@ -1,4 +1,4 @@
-import 'package:isar/isar.dart';
+import 'package:isar_community/isar.dart';
 
 import '../../customers/data/account_movement.dart';
 import '../../customers/data/customer.dart';

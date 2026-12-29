@@ -6,7 +6,7 @@ import FlutterMacOS
 import Foundation
 
 import file_picker_darwin
-import isar_flutter_libs
+import isar_community_flutter_libs
 import share_plus
 import url_launcher_macos
 

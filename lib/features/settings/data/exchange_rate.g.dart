@@ -7,7 +7,7 @@ part of 'exchange_rate.dart';
 // **************************************************************************
 
 // coverage:ignore-file
-// ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types
+// ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types, experimental_member_use
 
 extension GetExchangeRateCollection on Isar {
   IsarCollection<ExchangeRate> get exchangeRates => this.collection();
@@ -17,11 +17,7 @@ const ExchangeRateSchema = CollectionSchema(
   name: r'ExchangeRate',
   id: 2471902153154867119,
   properties: {
-    r'active': PropertySchema(
-      id: 0,
-      name: r'active',
-      type: IsarType.bool,
-    ),
+    r'active': PropertySchema(id: 0, name: r'active', type: IsarType.bool),
     r'createdAt': PropertySchema(
       id: 1,
       name: r'createdAt',
@@ -37,12 +33,9 @@ const ExchangeRateSchema = CollectionSchema(
       name: r'effectiveAt',
       type: IsarType.dateTime,
     ),
-    r'source': PropertySchema(
-      id: 4,
-      name: r'source',
-      type: IsarType.string,
-    )
+    r'source': PropertySchema(id: 4, name: r'source', type: IsarType.string),
   },
+
   estimateSize: _exchangeRateEstimateSize,
   serialize: _exchangeRateSerialize,
   deserialize: _exchangeRateDeserialize,
@@ -51,10 +44,11 @@ const ExchangeRateSchema = CollectionSchema(
   indexes: {},
   links: {},
   embeddedSchemas: {},
+
   getId: _exchangeRateGetId,
   getLinks: _exchangeRateGetLinks,
   attach: _exchangeRateAttach,
-  version: '3.1.0+1',
+  version: '3.4.1',
 );
 
 int _exchangeRateEstimateSize(
@@ -127,7 +121,10 @@ List<IsarLinkBase<dynamic>> _exchangeRateGetLinks(ExchangeRate object) {
 }
 
 void _exchangeRateAttach(
-    IsarCollection<dynamic> col, Id id, ExchangeRate object) {
+  IsarCollection<dynamic> col,
+  Id id,
+  ExchangeRate object,
+) {
   object.id = id;
 }
 
@@ -144,15 +141,13 @@ extension ExchangeRateQueryWhere
     on QueryBuilder<ExchangeRate, ExchangeRate, QWhereClause> {
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterWhereClause> idEqualTo(Id id) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: id,
-        upper: id,
-      ));
+      return query.addWhereClause(IdWhereClause.between(lower: id, upper: id));
     });
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterWhereClause> idNotEqualTo(
-      Id id) {
+    Id id,
+  ) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
@@ -175,8 +170,9 @@ extension ExchangeRateQueryWhere
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterWhereClause> idGreaterThan(
-      Id id,
-      {bool include = false}) {
+    Id id, {
+    bool include = false,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.greaterThan(lower: id, includeLower: include),
@@ -184,8 +180,10 @@ extension ExchangeRateQueryWhere
     });
   }
 
-  QueryBuilder<ExchangeRate, ExchangeRate, QAfterWhereClause> idLessThan(Id id,
-      {bool include = false}) {
+  QueryBuilder<ExchangeRate, ExchangeRate, QAfterWhereClause> idLessThan(
+    Id id, {
+    bool include = false,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.lessThan(upper: id, includeUpper: include),
@@ -200,12 +198,14 @@ extension ExchangeRateQueryWhere
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: lowerId,
-        includeLower: includeLower,
-        upper: upperId,
-        includeUpper: includeUpper,
-      ));
+      return query.addWhereClause(
+        IdWhereClause.between(
+          lower: lowerId,
+          includeLower: includeLower,
+          upper: upperId,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 }
@@ -213,190 +213,187 @@ extension ExchangeRateQueryWhere
 extension ExchangeRateQueryFilter
     on QueryBuilder<ExchangeRate, ExchangeRate, QFilterCondition> {
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterFilterCondition> activeEqualTo(
-      bool value) {
+    bool value,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'active',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'active', value: value),
+      );
     });
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterFilterCondition>
-      createdAtEqualTo(DateTime value) {
+  createdAtEqualTo(DateTime value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'createdAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'createdAt', value: value),
+      );
     });
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterFilterCondition>
-      createdAtGreaterThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  createdAtGreaterThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'createdAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'createdAt',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterFilterCondition>
-      createdAtLessThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  createdAtLessThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'createdAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'createdAt',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterFilterCondition>
-      createdAtBetween(
+  createdAtBetween(
     DateTime lower,
     DateTime upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'createdAt',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'createdAt',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterFilterCondition>
-      cupPerUsdMinorEqualTo(int value) {
+  cupPerUsdMinorEqualTo(int value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'cupPerUsdMinor',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'cupPerUsdMinor', value: value),
+      );
     });
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterFilterCondition>
-      cupPerUsdMinorGreaterThan(
-    int value, {
-    bool include = false,
-  }) {
+  cupPerUsdMinorGreaterThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'cupPerUsdMinor',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'cupPerUsdMinor',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterFilterCondition>
-      cupPerUsdMinorLessThan(
-    int value, {
-    bool include = false,
-  }) {
+  cupPerUsdMinorLessThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'cupPerUsdMinor',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'cupPerUsdMinor',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterFilterCondition>
-      cupPerUsdMinorBetween(
+  cupPerUsdMinorBetween(
     int lower,
     int upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'cupPerUsdMinor',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'cupPerUsdMinor',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterFilterCondition>
-      effectiveAtEqualTo(DateTime value) {
+  effectiveAtEqualTo(DateTime value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'effectiveAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'effectiveAt', value: value),
+      );
     });
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterFilterCondition>
-      effectiveAtGreaterThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  effectiveAtGreaterThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'effectiveAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'effectiveAt',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterFilterCondition>
-      effectiveAtLessThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  effectiveAtLessThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'effectiveAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'effectiveAt',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterFilterCondition>
-      effectiveAtBetween(
+  effectiveAtBetween(
     DateTime lower,
     DateTime upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'effectiveAt',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'effectiveAt',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterFilterCondition> idEqualTo(
-      Id value) {
+    Id value,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'id', value: value),
+      );
     });
   }
 
@@ -405,11 +402,13 @@ extension ExchangeRateQueryFilter
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -418,11 +417,13 @@ extension ExchangeRateQueryFilter
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -433,13 +434,15 @@ extension ExchangeRateQueryFilter
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'id',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'id',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
@@ -448,43 +451,49 @@ extension ExchangeRateQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'source',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'source',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterFilterCondition>
-      sourceGreaterThan(
+  sourceGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'source',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'source',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterFilterCondition>
-      sourceLessThan(
+  sourceLessThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'source',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'source',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
@@ -496,85 +505,88 @@ extension ExchangeRateQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'source',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'source',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterFilterCondition>
-      sourceStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  sourceStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'source',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'source',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterFilterCondition>
-      sourceEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  sourceEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'source',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'source',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterFilterCondition>
-      sourceContains(String value, {bool caseSensitive = true}) {
+  sourceContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'source',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'source',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterFilterCondition> sourceMatches(
-      String pattern,
-      {bool caseSensitive = true}) {
+    String pattern, {
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'source',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'source',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterFilterCondition>
-      sourceIsEmpty() {
+  sourceIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'source',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'source', value: ''),
+      );
     });
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterFilterCondition>
-      sourceIsNotEmpty() {
+  sourceIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'source',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'source', value: ''),
+      );
     });
   }
 }
@@ -612,14 +624,14 @@ extension ExchangeRateQuerySortBy
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterSortBy>
-      sortByCupPerUsdMinor() {
+  sortByCupPerUsdMinor() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'cupPerUsdMinor', Sort.asc);
     });
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterSortBy>
-      sortByCupPerUsdMinorDesc() {
+  sortByCupPerUsdMinorDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'cupPerUsdMinor', Sort.desc);
     });
@@ -632,7 +644,7 @@ extension ExchangeRateQuerySortBy
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterSortBy>
-      sortByEffectiveAtDesc() {
+  sortByEffectiveAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'effectiveAt', Sort.desc);
     });
@@ -678,14 +690,14 @@ extension ExchangeRateQuerySortThenBy
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterSortBy>
-      thenByCupPerUsdMinor() {
+  thenByCupPerUsdMinor() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'cupPerUsdMinor', Sort.asc);
     });
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterSortBy>
-      thenByCupPerUsdMinorDesc() {
+  thenByCupPerUsdMinorDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'cupPerUsdMinor', Sort.desc);
     });
@@ -698,7 +710,7 @@ extension ExchangeRateQuerySortThenBy
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QAfterSortBy>
-      thenByEffectiveAtDesc() {
+  thenByEffectiveAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'effectiveAt', Sort.desc);
     });
@@ -744,7 +756,7 @@ extension ExchangeRateQueryWhereDistinct
   }
 
   QueryBuilder<ExchangeRate, ExchangeRate, QDistinct>
-      distinctByCupPerUsdMinor() {
+  distinctByCupPerUsdMinor() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'cupPerUsdMinor');
     });
@@ -756,8 +768,9 @@ extension ExchangeRateQueryWhereDistinct
     });
   }
 
-  QueryBuilder<ExchangeRate, ExchangeRate, QDistinct> distinctBySource(
-      {bool caseSensitive = true}) {
+  QueryBuilder<ExchangeRate, ExchangeRate, QDistinct> distinctBySource({
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'source', caseSensitive: caseSensitive);
     });

@@ -7,7 +7,7 @@ part of 'stock_lot.dart';
 // **************************************************************************
 
 // coverage:ignore-file
-// ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types
+// ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types, experimental_member_use
 
 extension GetStockLotCollection on Isar {
   IsarCollection<StockLot> get stockLots => this.collection();
@@ -17,11 +17,7 @@ const StockLotSchema = CollectionSchema(
   name: r'StockLot',
   id: 1460726826748235449,
   properties: {
-    r'active': PropertySchema(
-      id: 0,
-      name: r'active',
-      type: IsarType.bool,
-    ),
+    r'active': PropertySchema(id: 0, name: r'active', type: IsarType.bool),
     r'costAmountMinor': PropertySchema(
       id: 1,
       name: r'costAmountMinor',
@@ -51,8 +47,9 @@ const StockLotSchema = CollectionSchema(
       id: 6,
       name: r'remainingQuantityMinor',
       type: IsarType.long,
-    )
+    ),
   },
+
   estimateSize: _stockLotEstimateSize,
   serialize: _stockLotSerialize,
   deserialize: _stockLotDeserialize,
@@ -69,16 +66,17 @@ const StockLotSchema = CollectionSchema(
           name: r'productId',
           type: IndexType.value,
           caseSensitive: false,
-        )
+        ),
       ],
-    )
+    ),
   },
   links: {},
   embeddedSchemas: {},
+
   getId: _stockLotGetId,
   getLinks: _stockLotGetLinks,
   attach: _stockLotAttach,
-  version: '3.1.0+1',
+  version: '3.4.1',
 );
 
 int _stockLotEstimateSize(
@@ -180,10 +178,7 @@ extension StockLotQueryWhereSort on QueryBuilder<StockLot, StockLot, QWhere> {
 extension StockLotQueryWhere on QueryBuilder<StockLot, StockLot, QWhereClause> {
   QueryBuilder<StockLot, StockLot, QAfterWhereClause> idEqualTo(Id id) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: id,
-        upper: id,
-      ));
+      return query.addWhereClause(IdWhereClause.between(lower: id, upper: id));
     });
   }
 
@@ -209,8 +204,10 @@ extension StockLotQueryWhere on QueryBuilder<StockLot, StockLot, QWhereClause> {
     });
   }
 
-  QueryBuilder<StockLot, StockLot, QAfterWhereClause> idGreaterThan(Id id,
-      {bool include = false}) {
+  QueryBuilder<StockLot, StockLot, QAfterWhereClause> idGreaterThan(
+    Id id, {
+    bool include = false,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.greaterThan(lower: id, includeLower: include),
@@ -218,8 +215,10 @@ extension StockLotQueryWhere on QueryBuilder<StockLot, StockLot, QWhereClause> {
     });
   }
 
-  QueryBuilder<StockLot, StockLot, QAfterWhereClause> idLessThan(Id id,
-      {bool include = false}) {
+  QueryBuilder<StockLot, StockLot, QAfterWhereClause> idLessThan(
+    Id id, {
+    bool include = false,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.lessThan(upper: id, includeUpper: include),
@@ -234,56 +233,67 @@ extension StockLotQueryWhere on QueryBuilder<StockLot, StockLot, QWhereClause> {
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: lowerId,
-        includeLower: includeLower,
-        upper: upperId,
-        includeUpper: includeUpper,
-      ));
+      return query.addWhereClause(
+        IdWhereClause.between(
+          lower: lowerId,
+          includeLower: includeLower,
+          upper: upperId,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<StockLot, StockLot, QAfterWhereClause> productIdEqualTo(
-      int productId) {
+    int productId,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.equalTo(
-        indexName: r'productId',
-        value: [productId],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.equalTo(indexName: r'productId', value: [productId]),
+      );
     });
   }
 
   QueryBuilder<StockLot, StockLot, QAfterWhereClause> productIdNotEqualTo(
-      int productId) {
+    int productId,
+  ) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'productId',
-              lower: [],
-              upper: [productId],
-              includeUpper: false,
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'productId',
-              lower: [productId],
-              includeLower: false,
-              upper: [],
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'productId',
+                lower: [],
+                upper: [productId],
+                includeUpper: false,
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'productId',
+                lower: [productId],
+                includeLower: false,
+                upper: [],
+              ),
+            );
       } else {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'productId',
-              lower: [productId],
-              includeLower: false,
-              upper: [],
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'productId',
-              lower: [],
-              upper: [productId],
-              includeUpper: false,
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'productId',
+                lower: [productId],
+                includeLower: false,
+                upper: [],
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'productId',
+                lower: [],
+                upper: [productId],
+                includeUpper: false,
+              ),
+            );
       }
     });
   }
@@ -293,12 +303,14 @@ extension StockLotQueryWhere on QueryBuilder<StockLot, StockLot, QWhereClause> {
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.between(
-        indexName: r'productId',
-        lower: [productId],
-        includeLower: include,
-        upper: [],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.between(
+          indexName: r'productId',
+          lower: [productId],
+          includeLower: include,
+          upper: [],
+        ),
+      );
     });
   }
 
@@ -307,12 +319,14 @@ extension StockLotQueryWhere on QueryBuilder<StockLot, StockLot, QWhereClause> {
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.between(
-        indexName: r'productId',
-        lower: [],
-        upper: [productId],
-        includeUpper: include,
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.between(
+          indexName: r'productId',
+          lower: [],
+          upper: [productId],
+          includeUpper: include,
+        ),
+      );
     });
   }
 
@@ -323,13 +337,15 @@ extension StockLotQueryWhere on QueryBuilder<StockLot, StockLot, QWhereClause> {
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.between(
-        indexName: r'productId',
-        lower: [lowerProductId],
-        includeLower: includeLower,
-        upper: [upperProductId],
-        includeUpper: includeUpper,
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.between(
+          indexName: r'productId',
+          lower: [lowerProductId],
+          includeLower: includeLower,
+          upper: [upperProductId],
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 }
@@ -337,92 +353,90 @@ extension StockLotQueryWhere on QueryBuilder<StockLot, StockLot, QWhereClause> {
 extension StockLotQueryFilter
     on QueryBuilder<StockLot, StockLot, QFilterCondition> {
   QueryBuilder<StockLot, StockLot, QAfterFilterCondition> activeEqualTo(
-      bool value) {
+    bool value,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'active',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'active', value: value),
+      );
     });
   }
 
   QueryBuilder<StockLot, StockLot, QAfterFilterCondition>
-      costAmountMinorEqualTo(int value) {
+  costAmountMinorEqualTo(int value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'costAmountMinor',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'costAmountMinor', value: value),
+      );
     });
   }
 
   QueryBuilder<StockLot, StockLot, QAfterFilterCondition>
-      costAmountMinorGreaterThan(
-    int value, {
-    bool include = false,
-  }) {
+  costAmountMinorGreaterThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'costAmountMinor',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'costAmountMinor',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<StockLot, StockLot, QAfterFilterCondition>
-      costAmountMinorLessThan(
-    int value, {
-    bool include = false,
-  }) {
+  costAmountMinorLessThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'costAmountMinor',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'costAmountMinor',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<StockLot, StockLot, QAfterFilterCondition>
-      costAmountMinorBetween(
+  costAmountMinorBetween(
     int lower,
     int upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'costAmountMinor',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'costAmountMinor',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<StockLot, StockLot, QAfterFilterCondition> currencyCodeEqualTo(
-      int value) {
+    int value,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'currencyCode',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'currencyCode', value: value),
+      );
     });
   }
 
   QueryBuilder<StockLot, StockLot, QAfterFilterCondition>
-      currencyCodeGreaterThan(
-    int value, {
-    bool include = false,
-  }) {
+  currencyCodeGreaterThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'currencyCode',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'currencyCode',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -431,11 +445,13 @@ extension StockLotQueryFilter
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'currencyCode',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'currencyCode',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -446,22 +462,23 @@ extension StockLotQueryFilter
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'currencyCode',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'currencyCode',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<StockLot, StockLot, QAfterFilterCondition> idEqualTo(Id value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'id', value: value),
+      );
     });
   }
 
@@ -470,11 +487,13 @@ extension StockLotQueryFilter
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -483,11 +502,13 @@ extension StockLotQueryFilter
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -498,79 +519,83 @@ extension StockLotQueryFilter
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'id',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'id',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<StockLot, StockLot, QAfterFilterCondition>
-      initialQuantityMinorEqualTo(int value) {
+  initialQuantityMinorEqualTo(int value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'initialQuantityMinor',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'initialQuantityMinor',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<StockLot, StockLot, QAfterFilterCondition>
-      initialQuantityMinorGreaterThan(
-    int value, {
-    bool include = false,
-  }) {
+  initialQuantityMinorGreaterThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'initialQuantityMinor',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'initialQuantityMinor',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<StockLot, StockLot, QAfterFilterCondition>
-      initialQuantityMinorLessThan(
-    int value, {
-    bool include = false,
-  }) {
+  initialQuantityMinorLessThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'initialQuantityMinor',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'initialQuantityMinor',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<StockLot, StockLot, QAfterFilterCondition>
-      initialQuantityMinorBetween(
+  initialQuantityMinorBetween(
     int lower,
     int upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'initialQuantityMinor',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'initialQuantityMinor',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<StockLot, StockLot, QAfterFilterCondition> productIdEqualTo(
-      int value) {
+    int value,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'productId',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'productId', value: value),
+      );
     });
   }
 
@@ -579,11 +604,13 @@ extension StockLotQueryFilter
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'productId',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'productId',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -592,11 +619,13 @@ extension StockLotQueryFilter
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'productId',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'productId',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -607,23 +636,25 @@ extension StockLotQueryFilter
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'productId',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'productId',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<StockLot, StockLot, QAfterFilterCondition> receivedAtEqualTo(
-      DateTime value) {
+    DateTime value,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'receivedAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'receivedAt', value: value),
+      );
     });
   }
 
@@ -632,11 +663,13 @@ extension StockLotQueryFilter
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'receivedAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'receivedAt',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -645,11 +678,13 @@ extension StockLotQueryFilter
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'receivedAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'receivedAt',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -660,69 +695,73 @@ extension StockLotQueryFilter
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'receivedAt',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'receivedAt',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<StockLot, StockLot, QAfterFilterCondition>
-      remainingQuantityMinorEqualTo(int value) {
+  remainingQuantityMinorEqualTo(int value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'remainingQuantityMinor',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'remainingQuantityMinor',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<StockLot, StockLot, QAfterFilterCondition>
-      remainingQuantityMinorGreaterThan(
-    int value, {
-    bool include = false,
-  }) {
+  remainingQuantityMinorGreaterThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'remainingQuantityMinor',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'remainingQuantityMinor',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<StockLot, StockLot, QAfterFilterCondition>
-      remainingQuantityMinorLessThan(
-    int value, {
-    bool include = false,
-  }) {
+  remainingQuantityMinorLessThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'remainingQuantityMinor',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'remainingQuantityMinor',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<StockLot, StockLot, QAfterFilterCondition>
-      remainingQuantityMinorBetween(
+  remainingQuantityMinorBetween(
     int lower,
     int upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'remainingQuantityMinor',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'remainingQuantityMinor',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 }
@@ -777,7 +816,7 @@ extension StockLotQuerySortBy on QueryBuilder<StockLot, StockLot, QSortBy> {
   }
 
   QueryBuilder<StockLot, StockLot, QAfterSortBy>
-      sortByInitialQuantityMinorDesc() {
+  sortByInitialQuantityMinorDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'initialQuantityMinor', Sort.desc);
     });
@@ -808,14 +847,14 @@ extension StockLotQuerySortBy on QueryBuilder<StockLot, StockLot, QSortBy> {
   }
 
   QueryBuilder<StockLot, StockLot, QAfterSortBy>
-      sortByRemainingQuantityMinor() {
+  sortByRemainingQuantityMinor() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'remainingQuantityMinor', Sort.asc);
     });
   }
 
   QueryBuilder<StockLot, StockLot, QAfterSortBy>
-      sortByRemainingQuantityMinorDesc() {
+  sortByRemainingQuantityMinorDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'remainingQuantityMinor', Sort.desc);
     });
@@ -879,7 +918,7 @@ extension StockLotQuerySortThenBy
   }
 
   QueryBuilder<StockLot, StockLot, QAfterSortBy>
-      thenByInitialQuantityMinorDesc() {
+  thenByInitialQuantityMinorDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'initialQuantityMinor', Sort.desc);
     });
@@ -910,14 +949,14 @@ extension StockLotQuerySortThenBy
   }
 
   QueryBuilder<StockLot, StockLot, QAfterSortBy>
-      thenByRemainingQuantityMinor() {
+  thenByRemainingQuantityMinor() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'remainingQuantityMinor', Sort.asc);
     });
   }
 
   QueryBuilder<StockLot, StockLot, QAfterSortBy>
-      thenByRemainingQuantityMinorDesc() {
+  thenByRemainingQuantityMinorDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'remainingQuantityMinor', Sort.desc);
     });
@@ -963,7 +1002,7 @@ extension StockLotQueryWhereDistinct
   }
 
   QueryBuilder<StockLot, StockLot, QDistinct>
-      distinctByRemainingQuantityMinor() {
+  distinctByRemainingQuantityMinor() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'remainingQuantityMinor');
     });
@@ -1015,7 +1054,7 @@ extension StockLotQueryProperty
   }
 
   QueryBuilder<StockLot, int, QQueryOperations>
-      remainingQuantityMinorProperty() {
+  remainingQuantityMinorProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'remainingQuantityMinor');
     });

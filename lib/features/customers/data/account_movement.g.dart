@@ -7,7 +7,7 @@ part of 'account_movement.dart';
 // **************************************************************************
 
 // coverage:ignore-file
-// ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types
+// ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types, experimental_member_use
 
 extension GetAccountMovementCollection on Isar {
   IsarCollection<AccountMovement> get accountMovements => this.collection();
@@ -47,22 +47,15 @@ const AccountMovementSchema = CollectionSchema(
       name: r'description',
       type: IsarType.string,
     ),
-    r'kind': PropertySchema(
-      id: 6,
-      name: r'kind',
-      type: IsarType.long,
-    ),
+    r'kind': PropertySchema(id: 6, name: r'kind', type: IsarType.long),
     r'paymentId': PropertySchema(
       id: 7,
       name: r'paymentId',
       type: IsarType.long,
     ),
-    r'saleId': PropertySchema(
-      id: 8,
-      name: r'saleId',
-      type: IsarType.long,
-    )
+    r'saleId': PropertySchema(id: 8, name: r'saleId', type: IsarType.long),
   },
+
   estimateSize: _accountMovementEstimateSize,
   serialize: _accountMovementSerialize,
   deserialize: _accountMovementDeserialize,
@@ -79,16 +72,17 @@ const AccountMovementSchema = CollectionSchema(
           name: r'customerId',
           type: IndexType.value,
           caseSensitive: false,
-        )
+        ),
       ],
-    )
+    ),
   },
   links: {},
   embeddedSchemas: {},
+
   getId: _accountMovementGetId,
   getLinks: _accountMovementGetLinks,
   attach: _accountMovementAttach,
-  version: '3.1.0+1',
+  version: '3.4.1',
 );
 
 int _accountMovementEstimateSize(
@@ -177,7 +171,10 @@ List<IsarLinkBase<dynamic>> _accountMovementGetLinks(AccountMovement object) {
 }
 
 void _accountMovementAttach(
-    IsarCollection<dynamic> col, Id id, AccountMovement object) {
+  IsarCollection<dynamic> col,
+  Id id,
+  AccountMovement object,
+) {
   object.id = id;
 }
 
@@ -201,17 +198,15 @@ extension AccountMovementQueryWhereSort
 extension AccountMovementQueryWhere
     on QueryBuilder<AccountMovement, AccountMovement, QWhereClause> {
   QueryBuilder<AccountMovement, AccountMovement, QAfterWhereClause> idEqualTo(
-      Id id) {
+    Id id,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: id,
-        upper: id,
-      ));
+      return query.addWhereClause(IdWhereClause.between(lower: id, upper: id));
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterWhereClause>
-      idNotEqualTo(Id id) {
+  idNotEqualTo(Id id) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
@@ -234,7 +229,7 @@ extension AccountMovementQueryWhere
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterWhereClause>
-      idGreaterThan(Id id, {bool include = false}) {
+  idGreaterThan(Id id, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.greaterThan(lower: id, includeLower: include),
@@ -243,8 +238,9 @@ extension AccountMovementQueryWhere
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterWhereClause> idLessThan(
-      Id id,
-      {bool include = false}) {
+    Id id, {
+    bool include = false,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.lessThan(upper: id, includeUpper: include),
@@ -259,105 +255,114 @@ extension AccountMovementQueryWhere
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: lowerId,
-        includeLower: includeLower,
-        upper: upperId,
-        includeUpper: includeUpper,
-      ));
+      return query.addWhereClause(
+        IdWhereClause.between(
+          lower: lowerId,
+          includeLower: includeLower,
+          upper: upperId,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterWhereClause>
-      customerIdEqualTo(int customerId) {
+  customerIdEqualTo(int customerId) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.equalTo(
-        indexName: r'customerId',
-        value: [customerId],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.equalTo(indexName: r'customerId', value: [customerId]),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterWhereClause>
-      customerIdNotEqualTo(int customerId) {
+  customerIdNotEqualTo(int customerId) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'customerId',
-              lower: [],
-              upper: [customerId],
-              includeUpper: false,
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'customerId',
-              lower: [customerId],
-              includeLower: false,
-              upper: [],
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'customerId',
+                lower: [],
+                upper: [customerId],
+                includeUpper: false,
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'customerId',
+                lower: [customerId],
+                includeLower: false,
+                upper: [],
+              ),
+            );
       } else {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'customerId',
-              lower: [customerId],
-              includeLower: false,
-              upper: [],
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'customerId',
-              lower: [],
-              upper: [customerId],
-              includeUpper: false,
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'customerId',
+                lower: [customerId],
+                includeLower: false,
+                upper: [],
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'customerId',
+                lower: [],
+                upper: [customerId],
+                includeUpper: false,
+              ),
+            );
       }
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterWhereClause>
-      customerIdGreaterThan(
-    int customerId, {
-    bool include = false,
-  }) {
+  customerIdGreaterThan(int customerId, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.between(
-        indexName: r'customerId',
-        lower: [customerId],
-        includeLower: include,
-        upper: [],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.between(
+          indexName: r'customerId',
+          lower: [customerId],
+          includeLower: include,
+          upper: [],
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterWhereClause>
-      customerIdLessThan(
-    int customerId, {
-    bool include = false,
-  }) {
+  customerIdLessThan(int customerId, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.between(
-        indexName: r'customerId',
-        lower: [],
-        upper: [customerId],
-        includeUpper: include,
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.between(
+          indexName: r'customerId',
+          lower: [],
+          upper: [customerId],
+          includeUpper: include,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterWhereClause>
-      customerIdBetween(
+  customerIdBetween(
     int lowerCustomerId,
     int upperCustomerId, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.between(
-        indexName: r'customerId',
-        lower: [lowerCustomerId],
-        includeLower: includeLower,
-        upper: [upperCustomerId],
-        includeUpper: includeUpper,
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.between(
+          indexName: r'customerId',
+          lower: [lowerCustomerId],
+          includeLower: includeLower,
+          upper: [upperCustomerId],
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 }
@@ -365,333 +370,331 @@ extension AccountMovementQueryWhere
 extension AccountMovementQueryFilter
     on QueryBuilder<AccountMovement, AccountMovement, QFilterCondition> {
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      amountMinorEqualTo(int value) {
+  amountMinorEqualTo(int value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'amountMinor',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'amountMinor', value: value),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      amountMinorGreaterThan(
-    int value, {
-    bool include = false,
-  }) {
+  amountMinorGreaterThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'amountMinor',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'amountMinor',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      amountMinorLessThan(
-    int value, {
-    bool include = false,
-  }) {
+  amountMinorLessThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'amountMinor',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'amountMinor',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      amountMinorBetween(
+  amountMinorBetween(
     int lower,
     int upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'amountMinor',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'amountMinor',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      balanceAfterMinorEqualTo(int value) {
+  balanceAfterMinorEqualTo(int value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'balanceAfterMinor',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'balanceAfterMinor', value: value),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      balanceAfterMinorGreaterThan(
-    int value, {
-    bool include = false,
-  }) {
+  balanceAfterMinorGreaterThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'balanceAfterMinor',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'balanceAfterMinor',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      balanceAfterMinorLessThan(
-    int value, {
-    bool include = false,
-  }) {
+  balanceAfterMinorLessThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'balanceAfterMinor',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'balanceAfterMinor',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      balanceAfterMinorBetween(
+  balanceAfterMinorBetween(
     int lower,
     int upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'balanceAfterMinor',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'balanceAfterMinor',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      createdAtEqualTo(DateTime value) {
+  createdAtEqualTo(DateTime value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'createdAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'createdAt', value: value),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      createdAtGreaterThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  createdAtGreaterThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'createdAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'createdAt',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      createdAtLessThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  createdAtLessThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'createdAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'createdAt',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      createdAtBetween(
+  createdAtBetween(
     DateTime lower,
     DateTime upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'createdAt',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'createdAt',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      currencyCodeEqualTo(int value) {
+  currencyCodeEqualTo(int value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'currencyCode',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'currencyCode', value: value),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      currencyCodeGreaterThan(
-    int value, {
-    bool include = false,
-  }) {
+  currencyCodeGreaterThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'currencyCode',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'currencyCode',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      currencyCodeLessThan(
-    int value, {
-    bool include = false,
-  }) {
+  currencyCodeLessThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'currencyCode',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'currencyCode',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      currencyCodeBetween(
+  currencyCodeBetween(
     int lower,
     int upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'currencyCode',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'currencyCode',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      customerIdEqualTo(int value) {
+  customerIdEqualTo(int value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'customerId',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'customerId', value: value),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      customerIdGreaterThan(
-    int value, {
-    bool include = false,
-  }) {
+  customerIdGreaterThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'customerId',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'customerId',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      customerIdLessThan(
-    int value, {
-    bool include = false,
-  }) {
+  customerIdLessThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'customerId',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'customerId',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      customerIdBetween(
+  customerIdBetween(
     int lower,
     int upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'customerId',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'customerId',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      descriptionEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  descriptionEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'description',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'description',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      descriptionGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'description',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      descriptionLessThan(
+  descriptionGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'description',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'description',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      descriptionBetween(
+  descriptionLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'description',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
+  descriptionBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -699,344 +702,342 @@ extension AccountMovementQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'description',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'description',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      descriptionStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  descriptionStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'description',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'description',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      descriptionEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  descriptionEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'description',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'description',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      descriptionContains(String value, {bool caseSensitive = true}) {
+  descriptionContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'description',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'description',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      descriptionMatches(String pattern, {bool caseSensitive = true}) {
+  descriptionMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'description',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'description',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      descriptionIsEmpty() {
+  descriptionIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'description',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'description', value: ''),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      descriptionIsNotEmpty() {
+  descriptionIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'description',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'description', value: ''),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      idEqualTo(Id value) {
+  idEqualTo(Id value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'id', value: value),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      idGreaterThan(
-    Id value, {
-    bool include = false,
-  }) {
+  idGreaterThan(Id value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      idLessThan(
-    Id value, {
-    bool include = false,
-  }) {
+  idLessThan(Id value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      idBetween(
+  idBetween(
     Id lower,
     Id upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'id',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'id',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      kindEqualTo(int value) {
+  kindEqualTo(int value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'kind',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'kind', value: value),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      kindGreaterThan(
-    int value, {
-    bool include = false,
-  }) {
+  kindGreaterThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'kind',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'kind',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      kindLessThan(
-    int value, {
-    bool include = false,
-  }) {
+  kindLessThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'kind',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'kind',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      kindBetween(
+  kindBetween(
     int lower,
     int upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'kind',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'kind',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      paymentIdIsNull() {
+  paymentIdIsNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNull(
-        property: r'paymentId',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'paymentId'),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      paymentIdIsNotNull() {
+  paymentIdIsNotNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNotNull(
-        property: r'paymentId',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'paymentId'),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      paymentIdEqualTo(int? value) {
+  paymentIdEqualTo(int? value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'paymentId',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'paymentId', value: value),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      paymentIdGreaterThan(
-    int? value, {
-    bool include = false,
-  }) {
+  paymentIdGreaterThan(int? value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'paymentId',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'paymentId',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      paymentIdLessThan(
-    int? value, {
-    bool include = false,
-  }) {
+  paymentIdLessThan(int? value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'paymentId',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'paymentId',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      paymentIdBetween(
+  paymentIdBetween(
     int? lower,
     int? upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'paymentId',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'paymentId',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      saleIdIsNull() {
+  saleIdIsNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNull(
-        property: r'saleId',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'saleId'),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      saleIdIsNotNull() {
+  saleIdIsNotNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNotNull(
-        property: r'saleId',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'saleId'),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      saleIdEqualTo(int? value) {
+  saleIdEqualTo(int? value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'saleId',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'saleId', value: value),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      saleIdGreaterThan(
-    int? value, {
-    bool include = false,
-  }) {
+  saleIdGreaterThan(int? value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'saleId',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'saleId',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      saleIdLessThan(
-    int? value, {
-    bool include = false,
-  }) {
+  saleIdLessThan(int? value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'saleId',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'saleId',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterFilterCondition>
-      saleIdBetween(
+  saleIdBetween(
     int? lower,
     int? upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'saleId',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'saleId',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 }
@@ -1050,84 +1051,84 @@ extension AccountMovementQueryLinks
 extension AccountMovementQuerySortBy
     on QueryBuilder<AccountMovement, AccountMovement, QSortBy> {
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      sortByAmountMinor() {
+  sortByAmountMinor() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'amountMinor', Sort.asc);
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      sortByAmountMinorDesc() {
+  sortByAmountMinorDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'amountMinor', Sort.desc);
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      sortByBalanceAfterMinor() {
+  sortByBalanceAfterMinor() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'balanceAfterMinor', Sort.asc);
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      sortByBalanceAfterMinorDesc() {
+  sortByBalanceAfterMinorDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'balanceAfterMinor', Sort.desc);
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      sortByCreatedAt() {
+  sortByCreatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'createdAt', Sort.asc);
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      sortByCreatedAtDesc() {
+  sortByCreatedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'createdAt', Sort.desc);
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      sortByCurrencyCode() {
+  sortByCurrencyCode() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'currencyCode', Sort.asc);
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      sortByCurrencyCodeDesc() {
+  sortByCurrencyCodeDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'currencyCode', Sort.desc);
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      sortByCustomerId() {
+  sortByCustomerId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'customerId', Sort.asc);
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      sortByCustomerIdDesc() {
+  sortByCustomerIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'customerId', Sort.desc);
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      sortByDescription() {
+  sortByDescription() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'description', Sort.asc);
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      sortByDescriptionDesc() {
+  sortByDescriptionDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'description', Sort.desc);
     });
@@ -1140,21 +1141,21 @@ extension AccountMovementQuerySortBy
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      sortByKindDesc() {
+  sortByKindDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'kind', Sort.desc);
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      sortByPaymentId() {
+  sortByPaymentId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'paymentId', Sort.asc);
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      sortByPaymentIdDesc() {
+  sortByPaymentIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'paymentId', Sort.desc);
     });
@@ -1167,7 +1168,7 @@ extension AccountMovementQuerySortBy
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      sortBySaleIdDesc() {
+  sortBySaleIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'saleId', Sort.desc);
     });
@@ -1177,84 +1178,84 @@ extension AccountMovementQuerySortBy
 extension AccountMovementQuerySortThenBy
     on QueryBuilder<AccountMovement, AccountMovement, QSortThenBy> {
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      thenByAmountMinor() {
+  thenByAmountMinor() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'amountMinor', Sort.asc);
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      thenByAmountMinorDesc() {
+  thenByAmountMinorDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'amountMinor', Sort.desc);
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      thenByBalanceAfterMinor() {
+  thenByBalanceAfterMinor() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'balanceAfterMinor', Sort.asc);
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      thenByBalanceAfterMinorDesc() {
+  thenByBalanceAfterMinorDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'balanceAfterMinor', Sort.desc);
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      thenByCreatedAt() {
+  thenByCreatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'createdAt', Sort.asc);
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      thenByCreatedAtDesc() {
+  thenByCreatedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'createdAt', Sort.desc);
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      thenByCurrencyCode() {
+  thenByCurrencyCode() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'currencyCode', Sort.asc);
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      thenByCurrencyCodeDesc() {
+  thenByCurrencyCodeDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'currencyCode', Sort.desc);
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      thenByCustomerId() {
+  thenByCustomerId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'customerId', Sort.asc);
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      thenByCustomerIdDesc() {
+  thenByCustomerIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'customerId', Sort.desc);
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      thenByDescription() {
+  thenByDescription() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'description', Sort.asc);
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      thenByDescriptionDesc() {
+  thenByDescriptionDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'description', Sort.desc);
     });
@@ -1279,21 +1280,21 @@ extension AccountMovementQuerySortThenBy
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      thenByKindDesc() {
+  thenByKindDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'kind', Sort.desc);
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      thenByPaymentId() {
+  thenByPaymentId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'paymentId', Sort.asc);
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      thenByPaymentIdDesc() {
+  thenByPaymentIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'paymentId', Sort.desc);
     });
@@ -1306,7 +1307,7 @@ extension AccountMovementQuerySortThenBy
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QAfterSortBy>
-      thenBySaleIdDesc() {
+  thenBySaleIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'saleId', Sort.desc);
     });
@@ -1316,42 +1317,42 @@ extension AccountMovementQuerySortThenBy
 extension AccountMovementQueryWhereDistinct
     on QueryBuilder<AccountMovement, AccountMovement, QDistinct> {
   QueryBuilder<AccountMovement, AccountMovement, QDistinct>
-      distinctByAmountMinor() {
+  distinctByAmountMinor() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'amountMinor');
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QDistinct>
-      distinctByBalanceAfterMinor() {
+  distinctByBalanceAfterMinor() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'balanceAfterMinor');
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QDistinct>
-      distinctByCreatedAt() {
+  distinctByCreatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'createdAt');
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QDistinct>
-      distinctByCurrencyCode() {
+  distinctByCurrencyCode() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'currencyCode');
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QDistinct>
-      distinctByCustomerId() {
+  distinctByCustomerId() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'customerId');
     });
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QDistinct>
-      distinctByDescription({bool caseSensitive = true}) {
+  distinctByDescription({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'description', caseSensitive: caseSensitive);
     });
@@ -1364,7 +1365,7 @@ extension AccountMovementQueryWhereDistinct
   }
 
   QueryBuilder<AccountMovement, AccountMovement, QDistinct>
-      distinctByPaymentId() {
+  distinctByPaymentId() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'paymentId');
     });
@@ -1392,14 +1393,14 @@ extension AccountMovementQueryProperty
   }
 
   QueryBuilder<AccountMovement, int, QQueryOperations>
-      balanceAfterMinorProperty() {
+  balanceAfterMinorProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'balanceAfterMinor');
     });
   }
 
   QueryBuilder<AccountMovement, DateTime, QQueryOperations>
-      createdAtProperty() {
+  createdAtProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'createdAt');
     });
@@ -1418,7 +1419,7 @@ extension AccountMovementQueryProperty
   }
 
   QueryBuilder<AccountMovement, String, QQueryOperations>
-      descriptionProperty() {
+  descriptionProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'description');
     });
